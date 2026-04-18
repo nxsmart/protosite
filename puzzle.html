@@ -1,0 +1,46 @@
+const PUZZLES = [
+  {
+    title: "LAYER_1.exe — Intercept Transmission",
+    flavor: "MegaCorp's security AI just sent an encrypted status report. Decode it.",
+    clue: `Encoded message: <span class="highlight">KHOOR ZRUOG</span><br>
+           <span class="hint">Hint: Caesar cipher, shift of 3. Every letter is shifted forward by 3. A→D, B→E, C→F ...</span>`,
+    answer: "hello world",
+    wrongMsg: "DECRYPTION FAILED. The cipher still holds. Try again.",
+  },
+  {
+    title: "LAYER_2.exe — Corrupted Data File",
+    flavor: "A file on MegaCorp's server has been corrupted. You can still read the binary. Translate it.",
+    clue: `Binary string:<br>
+           <span class="highlight">01001010 01010101 01001001 01000011 01000101</span><br>
+           <span class="hint">Hint: Convert each 8-bit chunk to a decimal number, then find its ASCII character.</span>`,
+    answer: "juice",
+    wrongMsg: "PARSE ERROR. Binary translation failed. Recalculate.",
+  },
+  {
+    title: "LAYER_3.exe — Personnel File Lock",
+    flavor: "The employee database is locked behind a riddle. The answer is the key.",
+    clue: `<span class="highlight">"I have cities, but no houses live there.<br>
+           I have mountains, but no trees grow there.<br>
+           I have water, but no fish swim there.<br>
+           I have roads, but no cars drive there.<br>
+           What am I?"</span>`,
+    answer: "a map",
+    wrongMsg: "INCORRECT CREDENTIALS. Riddle unsolved. Think harder.",
+  },
+  {
+    title: "LAYER_4.exe — Scrambled Access Code",
+    flavor: "The firewall's access code was scrambled by a self-defense algorithm. Reverse it to proceed.",
+    clue: `Scrambled code: <span class="highlight">3CUR1TY_M3G4C0RP</span><br>
+           <span class="hint">Hint: Type the string backwards, character for character, exactly as shown.</span>`,
+    answer: "PR0C4G3M_YT1RUC3",
+    wrongMsg: "SEQUENCE MISMATCH. Reversal incorrect. Retry.",
+  },
+  {
+    title: "LAYER_5.exe — Firewall Equation",
+    flavor: "The final firewall is sealed behind a mathematical lock. Solve it to gain root access.",
+    clue: `Solve: <span class="highlight">( 2<sup>8</sup> ) &minus; ( 10 &times; 7 ) + 5</span><br>
+           <span class="hint">Hint: Solve each part step by step. 2^8 = 256.</span>`,
+    answer: "191",
+    wrongMsg: "COMPUTATION ERROR. Equation not solved. Recalculate.",
+  },
+];

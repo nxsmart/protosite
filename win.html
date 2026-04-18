@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HACKED TERMINAL // Puzzle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="scanlines"></div>
+  <div class="container">
+    <header>
+      <div class="logo">[ HACKED_TERMINAL v2.4.1 ]</div>
+      <div class="status-bar">
+        <span class="blink">&#9632;</span> LIVE CONNECTION &nbsp;|&nbsp;
+        TARGET: <span class="highlight">MEGACORP_MAINFRAME</span> &nbsp;|&nbsp;
+        STATUS: <span class="danger">HOSTILE</span>
+      </div>
+    </header>
+
+    <main>
+      <div class="progress-bar-wrap">
+        <div class="progress-label" id="progress-label">SYSTEM DEPTH: LAYER 1 / 5</div>
+        <div class="progress-track" id="progress-track"></div>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-bar">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="terminal-title" id="puzzle-title">LAYER_1.exe</span>
+        </div>
+        <div class="terminal-body">
+          <p class="flavor" id="puzzle-flavor"></p>
+          <br>
+          <p class="clue-label">> INCOMING DATA:</p>
+          <div class="clue-box" id="puzzle-clue"></div>
+
+          <div class="error-msg" id="error-msg" style="display:none;"></div>
+
+          <div class="answer-form">
+            <label for="answer-input">> ENTER DECRYPTION KEY:</label>
+            <div class="input-row">
+              <span class="prompt-symbol">&gt;</span>
+              <input
+                type="text"
+                id="answer-input"
+                autocomplete="off"
+                placeholder="type your answer here..."
+              >
+              <button id="submit-btn">EXECUTE</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <span>ENCRYPTED TUNNEL ACTIVE</span> &nbsp;//&nbsp;
+      <span>LOCATION: SPOOFED</span> &nbsp;//&nbsp;
+      <span>TRACE PROTECTION: ON</span>
+    </footer>
+  </div>
+
+  <script src="js/puzzles.js"></script>
+  <script src="js/puzzle.js"></script>
+</body>
+</html>

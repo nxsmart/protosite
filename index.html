@@ -1,0 +1,59 @@
+const params = new URLSearchParams(window.location.search);
+const level = parseInt(params.get('level')) || 1;
+const total = PUZZLES.length;
+
+if (level < 1 || level > total) {
+  window.location.href = 'index.html';
+}
+
+// Save start time on first puzzle
+if (level === 1) {
+  sessionStorage.setItem('startTime', Date.now());
+}
+
+const puzzle = PUZZLES[level - 1];
+
+// Populate content
+document.getElementById('puzzle-title').textContent = puzzle.title;
+document.getElementById('puzzle-flavor').textContent = '> ' + puzzle.flavor;
+document.getElementById('puzzle-clue').innerHTML = puzzle.clue;
+document.getElementById('progress-label').textContent =
+  'SYSTEM DEPTH: LAYER ' + level + ' / ' + total;
+
+// Build progress bar
+const track = document.getElementById('progress-track');
+for (let i = 1; i <= total; i++) {
+  const seg = document.createElement('div');
+  seg.className = 'progress-seg' +
+    (i < level ? ' done' : i === level ? ' active' : '');
+  track.appendChild(seg);
+}
+
+// Focus input
+document.getElementById('answer-input').focus();
+
+// Check answer
+function checkAnswer() {
+  const input = document.getElementById('answer-input');
+  const userAnswer = input.value.trim().toLowerCase();
+  const correct = puzzle.answer.toLowerCase();
+
+  if (userAnswer === correct) {
+    if (level >= total) {
+      window.location.href = 'win.html';
+    } else {
+      window.location.href = 'puzzle.html?level=' + (level + 1);
+    }
+  } else {
+    const err = document.getElementById('error-msg');
+    err.innerHTML = '<span class="danger">&#9888; ' + puzzle.wrongMsg + '</span>';
+    err.style.display = 'block';
+    input.value = '';
+    input.focus();
+  }
+}
+
+document.getElementById('submit-btn').addEventListener('click', checkAnswer);
+document.getElementById('answer-input').addEventListener('keydown', function (e) {
+  if (e.key === 'Enter') checkAnswer();
+});
